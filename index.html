@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SanMartech | UNMSM</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .hero-bg {
+      background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=1200') center/cover;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 font-sans">
+
+  <!-- Hero -->
+  <section class="hero-bg text-white py-24">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <h1 class="text-5xl md:text-6xl font-bold mb-4">SanMartech</h1>
+      <p class="text-2xl mb-6">Tu compañero universitario en la UNMSM</p>
+      <p class="text-xl max-w-2xl mx-auto">
+        La aplicación móvil que simplifica tu vida académica desde el primer día
+      </p>
+      <div class="mt-10 flex justify-center gap-4">
+        <button onclick="document.getElementById('demo').scrollIntoView({behavior: 'smooth'})" 
+                class="bg-orange-600 hover:bg-orange-700 px-8 py-4 rounded-full text-lg font-semibold flex items-center gap-2">
+          <i class="fas fa-mobile-alt"></i> Ver Demo
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Descripción -->
+  <section class="py-16 bg-white">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-4xl font-bold text-center mb-12">¿Qué es SanMartech?</h2>
+      <p class="text-xl text-center max-w-3xl mx-auto">
+        Una aplicación móvil diseñada para centralizar y simplificar el acceso a la información académica y administrativa de la <strong>Universidad Nacional Mayor de San Marcos (UNMSM)</strong>.
+      </p>
+    </div>
+  </section>
+
+  <!-- Módulos -->
+  <section class="py-16 bg-gray-100">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-4xl font-bold text-center mb-12">Dos Módulos para Diferentes Necesidades</h2>
+      
+      <div class="grid md:grid-cols-2 gap-12">
+        <!-- Módulo Cachimbo -->
+        <div class="bg-white rounded-3xl shadow-xl p-8">
+          <div class="bg-orange-500 text-white w-16 h-16 rounded-2xl flex items-center justify-center text-3xl mb-6">
+            👋
+          </div>
+          <h3 class="text-3xl font-bold mb-4">Módulo “Cachimbo”</h3>
+          <p class="text-lg text-gray-600 mb-6">
+            Espacio de bienvenida y acompañamiento para estudiantes de nuevo ingreso.
+          </p>
+          <ul class="space-y-4">
+            <li><i class="fas fa-check text-green-500 mr-3"></i> Guía paso a paso de matrícula</li>
+            <li><i class="fas fa-check text-green-500 mr-3"></i> Mapa interactivo del campus</li>
+            <li><i class="fas fa-check text-green-500 mr-3"></i> Orientación académica y administrativa</li>
+            <li><i class="fas fa-check text-green-500 mr-3"></i> Información sobre servicios universitarios</li>
+          </ul>
+        </div>
+
+        <!-- Módulo Estudiante Regular -->
+        <div class="bg-white rounded-3xl shadow-xl p-8">
+          <div class="bg-blue-600 text-white w-16 h-16 rounded-2xl flex items-center justify-center text-3xl mb-6">
+            📚
+          </div>
+          <h3 class="text-3xl font-bold mb-4">Módulo Estudiante Regular</h3>
+          <p class="text-lg text-gray-600 mb-6">
+            Herramientas avanzadas para alumnos de ciclos superiores.
+          </p>
+          <ul class="space-y-4">
+            <li><i class="fas fa-check text-green-500 mr-3"></i> Gestión de horarios y exámenes</li>
+            <li><i class="fas fa-check text-green-500 mr-3"></i> Seguimiento de trámites</li>
+            <li><i class="fas fa-check text-green-500 mr-3"></i> Recordatorio de fechas importantes</li>
+            <li><i class="fas fa-check text-green-500 mr-3"></i> Acceso rápido a notas y silabos</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chatbot -->
+  <section id="demo" class="py-20 bg-white">
+    <div class="max-w-4xl mx-auto px-6">
+      <h2 class="text-4xl font-bold text-center mb-4">Chatbot Inteligente Integrado</h2>
+      <p class="text-center text-gray-600 mb-10">Responde tus dudas 24/7 en segundos</p>
+      
+      <div class="bg-gray-900 rounded-3xl shadow-2xl overflow-hidden">
+        <div class="bg-gradient-to-r from-orange-600 to-blue-600 p-4 text-white flex items-center gap-3">
+          <i class="fas fa-robot text-2xl"></i>
+          <div>
+            <p class="font-bold">SanMartech - Asistente</p>
+            <p class="text-sm opacity-75">En línea</p>
+          </div>
+        </div>
+        
+        <div id="chat-messages" class="h-96 p-6 overflow-auto bg-gray-100 space-y-4">
+          <div class="bg-white p-4 rounded-2xl max-w-[75%]">
+            ¡Hola! Soy tu asistente de SanMartech. ¿En qué te ayudo hoy?
+          </div>
+        </div>
+
+        <div class="p-4 bg-white border-t">
+          <div class="flex gap-2">
+            <input id="chat-input" type="text" placeholder="Ej: ¿Cuándo es la matrícula?" 
+                   class="flex-1 border rounded-full px-5 py-3 focus:outline-none">
+            <button onclick="sendMessage()" class="bg-blue-600 hover:bg-blue-700 text-white px-6 rounded-full">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Beneficios -->
+  <section class="py-16 bg-orange-50">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <h2 class="text-4xl font-bold mb-12">Beneficios de SanMartech</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-white p-8 rounded-3xl shadow">
+          <i class="fas fa-clock text-5xl text-orange-500 mb-4"></i>
+          <h4 class="font-semibold text-xl mb-2">Ahorro de tiempo</h4>
+          <p>Accede a toda la información en un solo lugar</p>
+        </div>
+        <div class="bg-white p-8 rounded-3xl shadow">
+          <i class="fas fa-map text-5xl text-blue-500 mb-4"></i>
+          <h4 class="font-semibold text-xl mb-2">Menos estrés</h4>
+          <p>Guías paso a paso y orientación personalizada</p>
+        </div>
+        <div class="bg-white p-8 rounded-3xl shadow">
+          <i class="fas fa-users text-5xl text-green-500 mb-4"></i>
+          <h4 class="font-semibold text-xl mb-2">Para todos</h4>
+          <p>Diseñada tanto para cachimbos como para estudiantes regulares</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white py-12">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <h2 class="text-3xl font-bold mb-2">SanMartech</h2>
+      <p class="mb-6">Facultad de Ingeniería de Sistemas - UNMSM</p>
+      <p class="text-sm text-gray-400">
+        Propuesta tecnológica para facilitar la experiencia universitaria
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    function sendMessage() {
+      const input = document.getElementById('chat-input');
+      const messages = document.getElementById('chat-messages');
+      
+      if (input.value.trim() === '') return;
+
+      // Mensaje usuario
+      const userDiv = document.createElement('div');
+      userDiv.className = 'bg-blue-600 text-white p-4 rounded-2xl max-w-[75%] ml-auto';
+      userDiv.textContent = input.value;
+      messages.appendChild(userDiv);
+
+      // Respuesta del bot
+      setTimeout(() => {
+        const botDiv = document.createElement('div');
+        botDiv.className = 'bg-white p-4 rounded-2xl max-w-[75%]';
+        
+        const text = input.value.toLowerCase();
+        let reply = "Gracias por tu consulta. En la versión completa esta respuesta sería más inteligente.";
+        
+        if (text.includes("matrícula") || text.includes("matricula")) {
+          reply = "El proceso de matrícula 2026-1 inicia el 28 de julio. ¿Quieres que te guíe paso a paso?";
+        } else if (text.includes("clase") || text.includes("inicio")) {
+          reply = "Las clases comienzan el 18 de agosto de 2026.";
+        } else if (text.includes("mapa") || text.includes("campus")) {
+          reply = "El mapa interactivo del campus está disponible en el Módulo Cachimbo.";
+        }
+        
+        botDiv.textContent = reply;
+        messages.appendChild(botDiv);
+        messages.scrollTop = messages.scrollHeight;
+      }, 700);
+
+      messages.scrollTop = messages.scrollHeight;
+      input.value = '';
+    }
+
+    // Enviar con Enter
+    document.getElementById('chat-input').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') sendMessage();
+    });
+  </script>
+</body>
+</html>
